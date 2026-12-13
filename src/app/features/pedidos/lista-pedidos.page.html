@@ -1,0 +1,134 @@
+<app-page-header
+  titulo="Meus pedidos"
+  subtitulo="Acompanhe o status, os valores e o histórico de cada compra."
+  icone="receipt_long"
+>
+  <button mat-stroked-button type="button" (click)="recarregar()">
+    <mat-icon>refresh</mat-icon>
+    Atualizar
+  </button>
+</app-page-header>
+
+<div class="metricas">
+  <div class="metrica superficie">
+    <span class="material-symbols-outlined">shopping_bag</span>
+    <div>
+      <strong>{{ metricas().totalPedidos }}</strong>
+      <small>pedidos no total</small>
+    </div>
+  </div>
+  <div class="metrica superficie">
+    <span class="material-symbols-outlined">pending_actions</span>
+    <div>
+      <strong>{{ metricas().pendentes }}</strong>
+      <small>em andamento</small>
+    </div>
+  </div>
+  <div class="metrica superficie">
+    <span class="material-symbols-outlined">payments</span>
+    <div>
+      <strong>{{ metricas().faturamentoCentavos | brl }}</strong>
+      <small>valor não cancelado</small>
+    </div>
+  </div>
+</div>
+
+<section class="filtros superficie" aria-label="Filtros de pedidos">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic" class="busca">
+    <mat-label>Buscar por pedido ou cliente</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input matInput [formControl]="filtros.controls.busca" placeholder="Ex.: 1004 ou Ana" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Status</mat-label>
+    <mat-select [formControl]="filtros.controls.status">
+      <mat-option value="todos">Todos os status</mat-option>
+      @for (status of statusOpcoes; track status) {
+        <mat-option [value]="status">{{ meta[status].rotulo }}</mat-option>
+      }
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-button type="button" (click)="limpar()">
+    <mat-icon>filter_alt_off</mat-icon>
+    Limpar
+  </button>
+</section>
+
+@if (erro$ | async; as erro) {
+  <app-empty-state icone="cloud_off" titulo="Falha ao carregar pedidos" [mensagem]="erro">
+    <button mat-flat-button type="button" (click)="recarregar()">Tentar novamente</button>
+  </app-empty-state>
+} @else if (carregando$ | async) {
+  <div class="lista" aria-busy="true">
+    @for (item of [1, 2, 3]; track item) {
+      <div class="pedido superficie esqueleto">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    }
+  </div>
+} @else {
+  @if (pedidos$ | async; as pedidos) {
+    @if (pedidos.length === 0) {
+      <app-empty-state
+        icone="receipt_long"
+        titulo="Nenhum pedido encontrado"
+        mensagem="Quando você finalizar uma compra, ela aparecerá aqui."
+      >
+        <a mat-flat-button routerLink="/catalogo">Explorar catálogo</a>
+      </app-empty-state>
+    } @else {
+      <div class="lista">
+        @for (pedido of pedidos; track pedido.id) {
+          <article class="pedido superficie" [attr.data-status]="pedido.status">
+            <div class="pedido-topo">
+              <div class="identificacao">
+                <span class="numero">#{{ pedido.id }}</span>
+                <app-status-badge [status]="pedido.status" />
+              </div>
+              <span class="data">
+                <mat-icon>event</mat-icon>
+                {{ formatarData(pedido.criadoEm) }}
+              </span>
+            </div>
+
+            <div class="pedido-corpo">
+              <div class="itens-visuais" aria-hidden="true">
+                @for (item of pedido.itens.slice(0, 3); track item.produtoId) {
+                  <span>{{ item.icone }}</span>
+                }
+                @if (pedido.itens.length > 3) {
+                  <span class="mais">+{{ pedido.itens.length - 3 }}</span>
+                }
+              </div>
+
+              <div class="detalhes">
+                <strong>{{ resumoItens(pedido) }}</strong>
+                <small>{{ pedido.itens.length }} produto(s) · {{ pedido.cliente.nome }}</small>
+              </div>
+
+              <div class="valor">
+                <small>Total</small>
+                <strong>{{ total(pedido) | brl }}</strong>
+              </div>
+            </div>
+
+            <div class="pedido-rodape">
+              <span class="entrega">
+                <mat-icon>location_on</mat-icon>
+                {{ pedido.endereco }}
+              </span>
+              <a mat-stroked-button [routerLink]="['/pedidos', pedido.id]" class="detalhar">
+                Ver detalhes
+                <mat-icon>arrow_forward</mat-icon>
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  }
+}

@@ -1,0 +1,181 @@
+@use '@angular/material' as mat;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$orange-palette,
+      ),
+      typography: Roboto,
+      density: 0,
+    )
+  );
+}
+
+:root {
+  --app-bg: #f5f6fb;
+  --app-surface: #ffffff;
+  --app-surface-alt: #f9fafb;
+  --app-border: #e6e8f0;
+  --app-text: #334155;
+  --app-text-strong: #0f172a;
+  --app-text-muted: #64748b;
+  --app-brand: #4f46e5;
+  --app-brand-strong: #3730a3;
+  --app-brand-soft: #eef2ff;
+  --app-brand-tint: #c7d2fe;
+  --app-success: #15803d;
+  --app-danger: #b91c1c;
+  --app-warning: #b45309;
+  --app-shadow: 0 1px 2px rgb(15 23 42 / 5%), 0 8px 24px rgb(15 23 42 / 5%);
+  --app-shadow-lg: 0 12px 40px rgb(79 70 229 / 14%);
+  --app-radius: 1.25rem;
+  --app-radius-sm: 0.75rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--app-bg);
+  color: var(--app-text);
+  font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
+  font: var(--mat-sys-body-medium);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: Roboto, 'Segoe UI', system-ui, sans-serif;
+}
+
+a {
+  color: var(--app-brand);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 450,
+    'GRAD' 0,
+    'opsz' 24;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(1rem, 2.6vw, 2rem);
+  animation: page-in 320ms ease both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.grid-produtos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(245px, 1fr));
+  gap: 1rem;
+}
+
+.superficie {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: var(--app-radius);
+  box-shadow: var(--app-shadow);
+}
+
+.muted {
+  color: var(--app-text-muted);
+}
+
+.tabela-rolavel {
+  overflow-x: auto;
+}
+
+.mat-mdc-snack-bar-container.snack-sucesso .mdc-snackbar__surface {
+  background: #14532d;
+}
+
+.mat-mdc-snack-bar-container.snack-erro .mdc-snackbar__surface {
+  background: #7f1d1d;
+}
+
+.mat-mdc-snack-bar-container.snack-info .mdc-snackbar__surface {
+  background: #312e81;
+}
+
+.mat-mdc-snack-bar-container .mdc-snackbar__label {
+  color: #fff;
+}
+
+.mat-mdc-snack-bar-container .mat-mdc-button {
+  color: #fde68a;
+}
+
+.mat-mdc-progress-bar {
+  --mdc-linear-progress-active-indicator-color: var(--app-brand);
+  --mdc-linear-progress-track-color: #e0e7ff;
+}
+
+.mat-mdc-unelevated-button,
+.mat-mdc-raised-button {
+  --mdc-filled-button-container-shape: 999px;
+  --mdc-protected-button-container-shape: 999px;
+}
+
+.mat-mdc-outlined-button {
+  --mdc-outlined-button-container-shape: 999px;
+}
+
+.mat-mdc-form-field {
+  --mat-form-field-container-shape: 0.75rem;
+}
+
+::selection {
+  background: var(--app-brand-tint);
+  color: var(--app-brand-strong);
+}
+
+:focus-visible {
+  outline: 2px solid var(--app-brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

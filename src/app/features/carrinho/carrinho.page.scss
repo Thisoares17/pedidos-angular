@@ -1,0 +1,274 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.itens {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem;
+  padding: 1rem;
+  align-items: center;
+}
+
+.item-icone {
+  display: grid;
+  place-items: center;
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  font-size: 2.3rem;
+  flex-shrink: 0;
+}
+
+.item-icone[data-categoria='Livros'] {
+  background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+}
+
+.item-icone[data-categoria='Casa'] {
+  background: linear-gradient(135deg, #fff7ed, #ffedd5);
+}
+
+.item-icone[data-categoria='Games'] {
+  background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+}
+
+.item-info {
+  min-width: 0;
+}
+
+.categoria {
+  font-size: 0.66rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--app-brand);
+}
+
+.item-info h2 {
+  margin: 0.2rem 0 0.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--app-text-strong);
+}
+
+.item-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--app-text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.estoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--app-text-muted);
+}
+
+.estoque .material-symbols-outlined {
+  font-size: 0.95rem;
+}
+
+.item-controles {
+  display: grid;
+  justify-items: end;
+  gap: 0.45rem;
+}
+
+.quantidade {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--app-border);
+  border-radius: 999px;
+  padding: 0.1rem;
+  background: var(--app-surface-alt);
+}
+
+.quantidade span {
+  min-width: 2rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-strong);
+}
+
+.quantidade button {
+  --mdc-icon-button-state-layer-size: 32px;
+  width: 32px;
+  height: 32px;
+  padding: 6px;
+}
+
+.preco-linha {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  line-height: 1.2;
+}
+
+.preco-linha small {
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+}
+
+.preco-linha strong {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.remover {
+  color: var(--app-danger);
+  font-size: 0.76rem;
+}
+
+.continuar {
+  justify-self: start;
+  --mdc-outlined-button-container-shape: 999px;
+}
+
+.resumo {
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+  position: sticky;
+  top: 84px;
+}
+
+.resumo h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 750;
+  color: var(--app-text-strong);
+}
+
+.contagem {
+  margin: -0.45rem 0 0;
+  font-size: 0.78rem;
+  color: var(--app-text-muted);
+}
+
+.frete-progresso {
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.7rem;
+  border-radius: 0.8rem;
+  background: var(--app-brand-soft);
+}
+
+.frete-progresso p {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--app-text);
+}
+
+.frete-progresso .ok {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: #15803d;
+  font-weight: 600;
+}
+
+.frete-progresso .ok mat-icon {
+  font-size: 1rem;
+  width: 1rem;
+  height: 1rem;
+}
+
+.pix {
+  display: flex;
+  gap: 0.55rem;
+  padding: 0.75rem;
+  border-radius: 0.8rem;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+}
+
+.pix .material-symbols-outlined {
+  font-size: 1.5rem;
+}
+
+.pix div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.pix strong {
+  font-size: 0.76rem;
+}
+
+.pix span {
+  font-size: 0.72rem;
+}
+
+.finalizar {
+  width: 100%;
+  height: 46px;
+  --mdc-filled-button-container-shape: 999px;
+}
+
+.seguranca {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  margin: 0;
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+  line-height: 1.4;
+}
+
+.seguranca mat-icon {
+  font-size: 0.95rem;
+  width: 0.95rem;
+  height: 0.95rem;
+  flex-shrink: 0;
+  margin-top: 0.05rem;
+}
+
+@media (max-width: 980px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo {
+    position: static;
+  }
+}
+
+@media (max-width: 620px) {
+  .item {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .item-controles {
+    grid-column: 1 / -1;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    justify-items: start;
+  }
+
+  .preco-linha {
+    align-items: flex-start;
+  }
+
+  .remover {
+    justify-self: end;
+  }
+}

@@ -1,0 +1,130 @@
+<div class="login">
+  <section class="apresentacao">
+    <span class="selo"><span class="material-symbols-outlined">auto_awesome</span> Demonstração Angular</span>
+    <h1>Da vitrine à entrega,<br /><span>tudo em um só fluxo.</span></h1>
+    <p>
+      Catálogo reativo, carrinho, checkout validado, acompanhamento de pedidos e dashboard
+      operacional — com regras de negócio aplicadas de ponta a ponta.
+    </p>
+
+    <ul class="recursos">
+      <li>
+        <span class="material-symbols-outlined">verified</span>
+        <div>
+          <strong>Fluxo de status seguro</strong>
+          <small>pendente → pago → enviado → entregue, com cancelamento justificado.</small>
+        </div>
+      </li>
+      <li>
+        <span class="material-symbols-outlined">bolt</span>
+        <div>
+          <strong>Reatividade com RxJS</strong>
+          <small>Filtros, carrinho e pedidos com streams previsíveis.</small>
+        </div>
+      </li>
+      <li>
+        <span class="material-symbols-outlined">shield</span>
+        <div>
+          <strong>Rotas protegidas</strong>
+          <small>Guardas de autenticação e de perfil administrativo.</small>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="cartao superficie">
+    <header class="cabecalho">
+      <span class="logo"><mat-icon>local_mall</mat-icon></span>
+      <div>
+        <h2>Entrar na conta</h2>
+        <p>Use suas credenciais para continuar.</p>
+      </div>
+    </header>
+
+    <form [formGroup]="form" (ngSubmit)="entrar()" novalidate>
+      <mat-form-field appearance="outline">
+        <mat-label>E-mail</mat-label>
+        <mat-icon matPrefix>mail</mat-icon>
+        <input matInput type="email" formControlName="email" autocomplete="email" />
+        @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+          <mat-error>Informe seu e-mail.</mat-error>
+        }
+        @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+          <mat-error>Informe um e-mail válido.</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Senha</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input
+          matInput
+          [type]="mostrarSenha() ? 'text' : 'password'"
+          formControlName="senha"
+          autocomplete="current-password"
+        />
+        <button
+          mat-icon-button
+          matSuffix
+          type="button"
+          [attr.aria-label]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
+          (click)="mostrarSenha.set(!mostrarSenha())"
+        >
+          <mat-icon>{{ mostrarSenha() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        </button>
+        @if (form.controls.senha.touched && form.controls.senha.invalid) {
+          <mat-error>A senha deve ter pelo menos 6 caracteres.</mat-error>
+        }
+      </mat-form-field>
+
+      @if (erro()) {
+        <div class="erro" role="alert">
+          <mat-icon>error</mat-icon>
+          <span>{{ erro() }}</span>
+        </div>
+      }
+
+      <button mat-flat-button type="submit" class="entrar" [disabled]="enviando()">
+        @if (!enviando()) {
+          <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+        }
+        @if (enviando()) {
+          <span class="spinner"></span>
+          Entrando…
+        } @else {
+          Entrar
+        }
+      </button>
+    </form>
+
+    @if (contasDemo.length > 0) {
+      <div class="divisor"><mat-divider /> <span>Contas de demonstração</span> <mat-divider /></div>
+
+      <div class="contas">
+        @for (conta of contasDemo; track conta.email) {
+          <button type="button" class="conta" (click)="preencher(conta)">
+            <span class="avatar" [class.admin]="conta.papel === 'admin'">
+              {{ conta.nome.charAt(0) }}
+            </span>
+            <span class="conta-info">
+              <strong>{{ conta.papel === 'admin' ? 'Administrador' : 'Cliente' }}</strong>
+              <small>{{ conta.email }}</small>
+              <small>Senha: {{ conta.senha }}</small>
+            </span>
+            <span class="usar">Usar</span>
+          </button>
+        }
+      </div>
+    }
+
+    <p class="aviso">
+      <mat-icon>info</mat-icon>
+      Autenticação simulada para demonstração. Em produção, o token viria de um backend seguro.
+    </p>
+
+    <a class="voltar" mat-button routerLink="/catalogo">
+      <mat-icon>arrow_back</mat-icon>
+      Continuar sem entrar
+    </a>
+  </section>
+</div>

@@ -1,0 +1,50 @@
+.resumo {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.resumo > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+dt {
+  color: var(--app-text-muted);
+  font-size: 0.86rem;
+}
+
+dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--app-text-strong);
+}
+
+.gratis {
+  color: #15803d;
+}
+
+.desconto dd {
+  color: #15803d;
+}
+
+.total {
+  border-top: 1px solid var(--app-border);
+  padding-top: 0.75rem;
+  margin-top: 0.15rem;
+}
+
+.total dt {
+  color: var(--app-text-strong);
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.total dd {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}

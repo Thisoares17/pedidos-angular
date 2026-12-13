@@ -1,0 +1,5 @@
+/* Estilos globais ficam em src/styles.scss; o componente raiz apenas hospeda o shell. */
+:host {
+  display: block;
+  min-height: 100vh;
+}

@@ -1,0 +1,200 @@
+<app-page-header
+  [titulo]="pedido() ? 'Pedido #' + pedido()!.id : 'Detalhe do pedido'"
+  subtitulo="Histórico, valores e ações disponíveis para este pedido."
+  icone="receipt_long"
+>
+  <a mat-button routerLink="/pedidos">
+    <mat-icon>arrow_back</mat-icon>
+    Voltar
+  </a>
+  @if (pedido()) {
+    <button mat-stroked-button type="button" (click)="recarregar()">
+      <mat-icon>refresh</mat-icon>
+      Atualizar
+    </button>
+  }
+</app-page-header>
+
+@if (carregando()) {
+  <div class="carregando superficie" aria-busy="true">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+} @else if (erro()) {
+  <app-empty-state icone="receipt_long" titulo="Pedido não encontrado" [mensagem]="erro()!">
+    <a mat-flat-button routerLink="/pedidos">Voltar aos pedidos</a>
+  </app-empty-state>
+} @else if (pedido(); as pedido) {
+  <section class="cabecalho superficie">
+    <div class="cabecalho-principal">
+      <div class="numero-status">
+        <span class="numero">#{{ pedido.id }}</span>
+        <app-status-badge [status]="pedido.status" />
+      </div>
+      <p class="criado">
+        Criado em {{ formatarDataHora(pedido.criadoEm) }} · {{ pedido.itens.length }} produto(s)
+      </p>
+    </div>
+    <div class="cabecalho-valores">
+      <span>Total do pedido</span>
+      @if (totais(); as valores) {
+        <strong>{{ valores.totalCentavos | brl }}</strong>
+      }
+    </div>
+  </section>
+
+  @if (pedido.status === 'cancelado') {
+    <div class="aviso-cancelado">
+      <span class="material-symbols-outlined">cancel</span>
+      <div>
+        <strong>Pedido cancelado</strong>
+        <span>{{ pedido.motivoCancelamento }}</span>
+      </div>
+    </div>
+  } @else {
+    <section class="etapas superficie" aria-label="Progresso do pedido">
+      @for (etapa of etapas(); track etapa.status; let ultimo = $last) {
+        <div class="etapa" [class.concluida]="etapa.concluida" [class.atual]="etapa.atual">
+          <span class="bolinha">
+            @if (etapa.concluida) {
+              <mat-icon>check</mat-icon>
+            }
+          </span>
+          <span class="rotulo">{{ etapa.rotulo }}</span>
+          @if (!ultimo) {
+            <span class="linha"></span>
+          }
+        </div>
+      }
+    </section>
+  }
+
+  <div class="layout">
+    <div class="coluna">
+      <section class="bloco superficie">
+        <header class="bloco-topo">
+          <h2>Itens do pedido</h2>
+          <span>{{ pedido.itens.length }} item(ns)</span>
+        </header>
+
+        <div class="itens">
+          @for (item of pedido.itens; track item.produtoId) {
+            <article class="item">
+              <span class="item-icone">{{ item.icone }}</span>
+              <div class="item-info">
+                <strong>{{ item.nome }}</strong>
+                <small>{{ item.quantidade }} × {{ item.precoUnitarioCentavos | brl }}</small>
+              </div>
+              <strong class="item-total">
+                {{ item.precoUnitarioCentavos * item.quantidade | brl }}
+              </strong>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="bloco superficie">
+        <header class="bloco-topo">
+          <h2>Histórico</h2>
+          <span>Linha do tempo</span>
+        </header>
+
+        <ol class="timeline">
+          @for (evento of pedido.historico; track evento.em + evento.status; let ultimo = $last) {
+            <li [class.atual]="ultimo">
+              <span class="ponto" [class]="'ponto ' + meta[evento.status].classe"></span>
+              <div>
+                <strong>{{ meta[evento.status].rotulo }}</strong>
+                <p>{{ evento.descricao }}</p>
+                <small>{{ formatarDataHora(evento.em) }}</small>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    </div>
+
+    <aside class="coluna lateral">
+      <section class="bloco superficie">
+        <header class="bloco-topo">
+          <h2>Resumo</h2>
+        </header>
+        @if (totais(); as valores) {
+          <app-resumo-valores [totais]="valores" />
+        }
+        <mat-divider />
+        <div class="pagamento">
+          <span class="material-symbols-outlined">{{ pagamentoMeta[pedido.pagamento].icone }}</span>
+          <div>
+            <small>Pagamento</small>
+            <strong>{{ pagamentoMeta[pedido.pagamento].rotulo }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco superficie">
+        <header class="bloco-topo">
+          <h2>Entrega</h2>
+        </header>
+        <div class="dado">
+          <mat-icon>person</mat-icon>
+          <div>
+            <small>Cliente</small>
+            <strong>{{ pedido.cliente.nome }}</strong>
+            <span>{{ pedido.cliente.email }}</span>
+            <span>{{ pedido.cliente.telefone }}</span>
+          </div>
+        </div>
+        <div class="dado">
+          <mat-icon>location_on</mat-icon>
+          <div>
+            <small>Endereço</small>
+            <strong>{{ pedido.endereco }}</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="bloco superficie acoes">
+        <header class="bloco-topo">
+          <h2>Ações</h2>
+        </header>
+
+        @if (atualizando()) {
+          <p class="processando">
+            <span class="spinner"></span>
+            Atualizando pedido…
+          </p>
+        } @else {
+          @if (ehAdmin()) {
+            @for (status of proximos(); track status) {
+              <button mat-flat-button type="button" (click)="avancar(status)" class="acao-status">
+                <mat-icon>{{ meta[status].icone }}</mat-icon>
+                Marcar como {{ meta[status].rotulo.toLowerCase() }}
+              </button>
+            }
+          } @else if (proximos().length > 0) {
+            <p class="info-equipe">
+              <mat-icon>support_agent</mat-icon>
+              A equipe atualiza o status após a confirmação do pagamento e o envio.
+            </p>
+          }
+
+          @if (podeCancelar()) {
+            <button mat-stroked-button type="button" class="cancelar" (click)="abrirCancelamento()">
+              <mat-icon>cancel</mat-icon>
+              Cancelar pedido
+            </button>
+          }
+
+          @if (!podeCancelar() && proximos().length === 0) {
+            <p class="info-equipe">
+              <mat-icon>check_circle</mat-icon>
+              Nenhuma ação disponível para este status.
+            </p>
+          }
+        }
+      </section>
+    </aside>
+  </div>
+}

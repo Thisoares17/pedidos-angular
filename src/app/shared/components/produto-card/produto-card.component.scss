@@ -1,0 +1,191 @@
+.produto-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+  height: 100%;
+}
+
+.produto-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--app-shadow-lg);
+  border-color: var(--app-brand-tint);
+}
+
+.produto-card.esgotado {
+  opacity: 0.78;
+}
+
+.topo {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 9.5rem;
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 65%), transparent 45%),
+    linear-gradient(135deg, #eef2ff, #e0e7ff);
+}
+
+.topo.cat-livros {
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 65%), transparent 45%),
+    linear-gradient(135deg, #ecfdf5, #d1fae5);
+}
+
+.topo.cat-casa {
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 65%), transparent 45%),
+    linear-gradient(135deg, #fff7ed, #ffedd5);
+}
+
+.topo.cat-games {
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 65%), transparent 45%),
+    linear-gradient(135deg, #fdf2f8, #fce7f3);
+}
+
+.icone {
+  font-size: 4.5rem;
+  filter: drop-shadow(0 10px 14px rgb(15 23 42 / 18%));
+  transition: transform 180ms ease;
+}
+
+.produto-card:hover .icone {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+.destaque,
+.no-carrinho {
+  position: absolute;
+  top: 0.7rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  backdrop-filter: blur(6px);
+}
+
+.destaque {
+  left: 0.7rem;
+  background: rgb(255 255 255 / 78%);
+  color: #92400e;
+}
+
+.destaque .material-symbols-outlined {
+  font-size: 0.9rem;
+}
+
+.no-carrinho {
+  right: 0.7rem;
+  background: var(--app-brand);
+  color: white;
+}
+
+.no-carrinho .material-symbols-outlined {
+  font-size: 0.85rem;
+}
+
+.conteudo {
+  padding: 1rem 1.1rem 0.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.categoria {
+  font-size: 0.7rem;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--app-brand);
+}
+
+h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--app-text-strong);
+}
+
+p {
+  margin: 0;
+  color: var(--app-text-muted);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.estoque {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.35rem;
+  color: #15803d;
+}
+
+.ponto {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.estoque.baixo {
+  color: #b45309;
+}
+
+.estoque.esgotado {
+  color: #b91c1c;
+}
+
+.estoque.medio {
+  color: #0369a1;
+}
+
+.rodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.7rem 1.1rem 1.1rem;
+}
+
+.preco {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.preco small {
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+}
+
+.preco strong {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  flex-shrink: 0;
+  --mdc-filled-button-container-shape: 999px;
+}

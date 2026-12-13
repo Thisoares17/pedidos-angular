@@ -1,0 +1,189 @@
+<app-page-header
+  titulo="Finalizar compra"
+  subtitulo="Confira seus dados e escolha a forma de pagamento."
+  icone="lock"
+>
+  <a mat-button routerLink="/carrinho">
+    <mat-icon>arrow_back</mat-icon>
+    Voltar ao carrinho
+  </a>
+</app-page-header>
+
+<form class="layout" [formGroup]="form" (ngSubmit)="finalizar()" novalidate>
+  <div class="formulario">
+    <section class="bloco superficie">
+      <header>
+        <span class="passo">1</span>
+        <div>
+          <h2>Dados do cliente</h2>
+          <p>Usaremos estas informações para contato sobre o pedido.</p>
+        </div>
+      </header>
+
+      <div class="grade-campos">
+        <mat-form-field appearance="outline" class="span-2">
+          <mat-label>Nome completo</mat-label>
+          <mat-icon matPrefix>person</mat-icon>
+          <input matInput formControlName="nome" autocomplete="name" />
+          @if (form.controls.nome.touched && form.controls.nome.hasError('required')) {
+            <mat-error>Informe seu nome.</mat-error>
+          }
+          @if (form.controls.nome.touched && form.controls.nome.hasError('minlength')) {
+            <mat-error>Use pelo menos 3 caracteres.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>E-mail</mat-label>
+          <mat-icon matPrefix>mail</mat-icon>
+          <input matInput formControlName="email" type="email" autocomplete="email" />
+          @if (form.controls.email.touched && form.controls.email.hasError('required')) {
+            <mat-error>Informe seu e-mail.</mat-error>
+          }
+          @if (form.controls.email.touched && form.controls.email.hasError('email')) {
+            <mat-error>Informe um e-mail válido.</mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Telefone</mat-label>
+          <mat-icon matPrefix>call</mat-icon>
+          <input
+            matInput
+            formControlName="telefone"
+            placeholder="(11) 99999-0000"
+            autocomplete="tel"
+          />
+          @if (form.controls.telefone.touched && form.controls.telefone.hasError('required')) {
+            <mat-error>Informe seu telefone.</mat-error>
+          }
+          @if (
+            form.controls.telefone.touched && form.controls.telefone.hasError('telefoneInvalido')
+          ) {
+            <mat-error>Use DDD + número (10 ou 11 dígitos).</mat-error>
+          }
+        </mat-form-field>
+      </div>
+    </section>
+
+    <section class="bloco superficie">
+      <header>
+        <span class="passo">2</span>
+        <div>
+          <h2>Endereço de entrega</h2>
+          <p>Informe rua, número, complemento, bairro e cidade.</p>
+        </div>
+      </header>
+
+      <mat-form-field appearance="outline" class="campo-largo">
+        <mat-label>Endereço completo</mat-label>
+        <mat-icon matPrefix>location_on</mat-icon>
+        <textarea
+          matInput
+          formControlName="endereco"
+          rows="2"
+          placeholder="Rua das Palmeiras, 120 — Jardim Europa, São Paulo/SP"
+        ></textarea>
+        <mat-hint>Mínimo de 10 caracteres.</mat-hint>
+        @if (form.controls.endereco.touched && form.controls.endereco.hasError('required')) {
+          <mat-error>Informe o endereço.</mat-error>
+        }
+        @if (form.controls.endereco.touched && form.controls.endereco.hasError('minlength')) {
+          <mat-error>Detalhe mais o endereço.</mat-error>
+        }
+      </mat-form-field>
+    </section>
+
+    <section class="bloco superficie">
+      <header>
+        <span class="passo">3</span>
+        <div>
+          <h2>Pagamento</h2>
+          <p>O Pix aplica 5% de desconto sobre o subtotal.</p>
+        </div>
+      </header>
+
+      <mat-radio-group formControlName="pagamento" class="pagamentos" aria-label="Forma de pagamento">
+        @for (opcao of opcoesPagamento; track opcao.valor) {
+          <mat-radio-button [value]="opcao.valor" class="pagamento" [class.selecionado]="pagamentoSelecionado() === opcao.valor">
+            <span class="pagamento-conteudo">
+              <span class="material-symbols-outlined">{{ opcao.icone }}</span>
+              <span class="pagamento-texto">
+                <strong>{{ opcao.rotulo }}</strong>
+                <small>{{ opcao.detalhe }}</small>
+              </span>
+              @if (opcao.valor === 'pix') {
+                <span class="tag">-5%</span>
+              }
+            </span>
+          </mat-radio-button>
+        }
+      </mat-radio-group>
+
+      @if (pagamentoSelecionado() === 'pix') {
+        <div class="aviso-pix">
+          <span class="material-symbols-outlined">info</span>
+          O desconto de 5% será aplicado ao confirmar o pedido.
+        </div>
+      }
+    </section>
+
+    <section class="bloco superficie confirmacao">
+      <mat-checkbox formControlName="aceite">
+        Li e aceito os termos de compra e a política de privacidade desta demonstração.
+      </mat-checkbox>
+      @if (form.controls.aceite.touched && form.controls.aceite.invalid) {
+        <p class="erro-aceite">É necessário aceitar os termos para continuar.</p>
+      }
+    </section>
+  </div>
+
+  <aside class="lateral superficie">
+    <h2>Seu pedido</h2>
+    <p class="contagem">{{ totalItens() }} item(ns)</p>
+
+    <div class="itens-resumo">
+      @for (item of itens(); track item.produto.id) {
+        <div class="item-resumo">
+          <span class="item-icone">{{ item.produto.icone }}</span>
+          <div>
+            <strong>{{ item.produto.nome }}</strong>
+            <small>{{ item.quantidade }} × {{ item.produto.precoCentavos | brl }}</small>
+          </div>
+          <span class="item-total">{{ item.produto.precoCentavos * item.quantidade | brl }}</span>
+        </div>
+      }
+    </div>
+
+    <mat-divider />
+
+    @if (totais$ | async; as totais) {
+      <app-resumo-valores [totais]="totais" />
+      @if (totais.descontoCentavos > 0) {
+        <div class="economia">
+          <mat-icon>savings</mat-icon>
+          Você economiza {{ totais.descontoCentavos | brl }} pagando no Pix.
+        </div>
+      }
+    }
+
+    <mat-divider />
+
+    <button mat-flat-button type="submit" class="confirmar" [disabled]="enviando()">
+      @if (!enviando()) {
+        <mat-icon>check_circle</mat-icon>
+      }
+      @if (enviando()) {
+        <span class="carregando"></span>
+        Processando…
+      } @else {
+        Confirmar pedido
+      }
+    </button>
+
+    <p class="seguranca">
+      <mat-icon>verified_user</mat-icon>
+      O pedido é validado no backend simulado: estoque, preço e transições de status.
+    </p>
+  </aside>
+</form>

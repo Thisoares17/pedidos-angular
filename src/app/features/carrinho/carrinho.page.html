@@ -1,0 +1,136 @@
+<app-page-header
+  titulo="Carrinho"
+  [subtitulo]="
+    itens().length === 0
+      ? 'Seu carrinho está vazio por enquanto.'
+      : 'Revise os itens e a quantidade antes de finalizar.'
+  "
+  icone="shopping_cart"
+>
+  @if (itens().length > 0) {
+    <button mat-button type="button" class="limpar" (click)="limpar()">
+      <mat-icon>delete_sweep</mat-icon>
+      Esvaziar
+    </button>
+  }
+</app-page-header>
+
+@if (itens().length === 0) {
+  <app-empty-state
+    icone="shopping_cart_off"
+    titulo="Seu carrinho está vazio"
+    mensagem="Explore o catálogo e adicione produtos para continuar."
+  >
+    <a mat-flat-button routerLink="/catalogo">
+      <mat-icon>storefront</mat-icon>
+      Ir ao catálogo
+    </a>
+  </app-empty-state>
+} @else {
+  <div class="layout">
+    <section class="itens" aria-label="Itens do carrinho">
+      @for (item of itens(); track item.produto.id) {
+        <article class="item superficie">
+          <div class="item-icone" [attr.data-categoria]="item.produto.categoria">
+            {{ item.produto.icone }}
+          </div>
+
+          <div class="item-info">
+            <span class="categoria">{{ item.produto.categoria }}</span>
+            <h2>{{ item.produto.nome }}</h2>
+            <p>{{ item.produto.descricao }}</p>
+            <span class="estoque">
+              <span class="material-symbols-outlined">inventory_2</span>
+              {{ item.produto.estoque }} disponíveis
+            </span>
+          </div>
+
+          <div class="item-controles">
+            <div class="quantidade" role="group" aria-label="Quantidade">
+              <button
+                mat-icon-button
+                type="button"
+                aria-label="Diminuir quantidade"
+                (click)="alterar(item, -1)"
+              >
+                <mat-icon>remove</mat-icon>
+              </button>
+              <span aria-live="polite">{{ item.quantidade }}</span>
+              <button
+                mat-icon-button
+                type="button"
+                aria-label="Aumentar quantidade"
+                [disabled]="item.quantidade >= item.produto.estoque"
+                (click)="alterar(item, 1)"
+              >
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+
+            <div class="preco-linha">
+              <small>{{ item.produto.precoCentavos | brl }} / un.</small>
+              <strong>{{ item.produto.precoCentavos * item.quantidade | brl }}</strong>
+            </div>
+
+            <button mat-button type="button" class="remover" (click)="remover(item)">
+              <mat-icon>delete_outline</mat-icon>
+              Remover
+            </button>
+          </div>
+        </article>
+      }
+
+      <a mat-stroked-button routerLink="/catalogo" class="continuar">
+        <mat-icon>arrow_back</mat-icon>
+        Continuar comprando
+      </a>
+    </section>
+
+    <aside class="resumo superficie" aria-label="Resumo do pedido">
+      <h2>Resumo</h2>
+      <p class="contagem">{{ resumo().quantidadeItens }} item(ns) no carrinho</p>
+
+      <div class="frete-progresso">
+        @if (resumo().faltaParaFreteGratisCentavos > 0) {
+          <p>
+            Faltam <strong>{{ resumo().faltaParaFreteGratisCentavos | brl }}</strong> para o frete
+            grátis
+          </p>
+        } @else {
+          <p class="ok">
+            <mat-icon>celebration</mat-icon>
+            Você desbloqueou o frete grátis!
+          </p>
+        }
+        <mat-progress-bar
+          mode="determinate"
+          [value]="resumo().percentualFreteGratis"
+          aria-label="Progresso para frete grátis"
+        />
+      </div>
+
+      <app-resumo-valores [totais]="resumo()" />
+
+      @if (descontoPix() > 0) {
+        <div class="pix">
+          <span class="material-symbols-outlined">qr_code_2</span>
+          <div>
+            <strong>Pague com Pix e economize {{ economiaPercentual }}%</strong>
+            <span>Total no Pix: {{ totalComPix() | brl }}</span>
+          </div>
+        </div>
+      }
+
+      <mat-divider />
+
+      <a mat-flat-button routerLink="/checkout" class="finalizar">
+        <mat-icon>lock</mat-icon>
+        Finalizar compra
+      </a>
+      <p class="seguranca">
+        <mat-icon>verified_user</mat-icon>
+        Você será solicitado a entrar, caso ainda não esteja autenticado.
+      </p>
+    </aside>
+  </div>
+}

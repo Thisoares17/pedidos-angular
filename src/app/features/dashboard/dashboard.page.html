@@ -1,0 +1,186 @@
+<app-page-header
+  titulo="Dashboard"
+  subtitulo="Visão consolidada de pedidos, faturamento e estoque."
+  icone="monitoring"
+>
+  <mat-button-toggle-group
+    class="periodos"
+    [value]="periodo()"
+    (change)="selecionarPeriodo($event.value)"
+    hideSingleSelectionIndicator
+  >
+    @for (item of periodos; track item.valor) {
+      <mat-button-toggle [value]="item.valor">{{ item.rotulo }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+  <button mat-stroked-button type="button" (click)="recarregar()">
+    <mat-icon>refresh</mat-icon>
+    Atualizar
+  </button>
+</app-page-header>
+
+@if (carregando()) {
+  <mat-progress-bar mode="indeterminate" class="barra" />
+}
+
+@if (erro()) {
+  <app-empty-state icone="cloud_off" titulo="Não foi possível carregar o dashboard" [mensagem]="erro()!">
+    <button mat-flat-button type="button" (click)="recarregar()">Tentar novamente</button>
+  </app-empty-state>
+} @else if (metricas().totalPedidos === 0 && !carregando()) {
+  <app-empty-state
+    icone="insights"
+    titulo="Sem dados no período"
+    mensagem="Finalize um pedido ou selecione um período maior para ver os indicadores."
+  >
+    <a mat-flat-button routerLink="/catalogo">Explorar catálogo</a>
+  </app-empty-state>
+} @else {
+  <div class="kpis">
+    <section class="kpi superficie">
+      <span class="icone material-symbols-outlined">shopping_bag</span>
+      <div>
+        <small>Pedidos no período</small>
+        <strong>{{ metricas().totalPedidos }}</strong>
+        <span>{{ metricas().pendentes }} em andamento</span>
+      </div>
+    </section>
+    <section class="kpi superficie destaque">
+      <span class="icone material-symbols-outlined">payments</span>
+      <div>
+        <small>Faturamento</small>
+        <strong>{{ metricas().faturamentoCentavos | brl }}</strong>
+        <span>pedidos não cancelados</span>
+      </div>
+    </section>
+    <section class="kpi superficie">
+      <span class="icone material-symbols-outlined">receipt</span>
+      <div>
+        <small>Ticket médio</small>
+        <strong>{{ metricas().ticketMedioCentavos | brl }}</strong>
+        <span>por pedido válido</span>
+      </div>
+    </section>
+    <section class="kpi superficie">
+      <span class="icone material-symbols-outlined">local_shipping</span>
+      <div>
+        <small>Taxa de entrega</small>
+        <strong>{{ metricas().taxaEntrega }}%</strong>
+        <span>{{ metricas().entregues }} entregues</span>
+      </div>
+    </section>
+  </div>
+
+  <div class="grade">
+    <section class="bloco superficie status-dist">
+      <header class="bloco-topo">
+        <div>
+          <h2>Distribuição por status</h2>
+          <p>Participação de cada etapa no período selecionado.</p>
+        </div>
+        <span class="total">{{ metricas().totalPedidos }} pedidos</span>
+      </header>
+
+      <div class="barras">
+        @for (item of metricas().porStatus; track item.status) {
+          <div class="barra-linha">
+            <div class="barra-rotulo">
+              <app-status-badge [status]="item.status" />
+              <span>{{ item.total }}</span>
+            </div>
+            <div class="trilho">
+              <span
+                class="preenchimento"
+                [class]="'preenchimento ' + meta[item.status].classe"
+                [style.width]="largura(item.percentual)"
+              ></span>
+            </div>
+            <span class="percentual">{{ item.percentual }}%</span>
+          </div>
+        }
+      </div>
+    </section>
+
+    <section class="bloco superficie recentes">
+      <header class="bloco-topo">
+        <div>
+          <h2>Pedidos recentes</h2>
+          <p>Últimas movimentações registradas.</p>
+        </div>
+        <a mat-button routerLink="/pedidos">Ver todos</a>
+      </header>
+
+      @if (recentes().length === 0) {
+        <p class="vazio">Nenhum pedido no período.</p>
+      } @else {
+        <div class="lista-recentes">
+          @for (pedido of recentes(); track pedido.id) {
+            <a class="recente" [routerLink]="['/pedidos', pedido.id]">
+              <span class="recente-icone">{{ pedido.itens[0]?.icone ?? '📦' }}</span>
+              <div class="recente-info">
+                <strong>#{{ pedido.id }} · {{ pedido.cliente.nome }}</strong>
+                <small>{{ formatarData(pedido.criadoEm) }} · {{ pedido.itens.length }} item(ns)</small>
+              </div>
+              <div class="recente-valor">
+                <strong>{{ total(pedido) | brl }}</strong>
+                <app-status-badge [status]="pedido.status" />
+              </div>
+            </a>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="bloco superficie estoque">
+      <header class="bloco-topo">
+        <div>
+          <h2>Estoque crítico</h2>
+          <p>Produtos com 3 unidades ou menos.</p>
+        </div>
+        @if (auth.ehAdmin()) {
+          <a mat-button routerLink="/admin">Gerenciar</a>
+        }
+      </header>
+
+      @if (carregandoProdutos()) {
+        <p class="vazio">Carregando estoque…</p>
+      } @else if (baixoEstoque().length === 0) {
+        <p class="vazio">Nenhum produto em nível crítico.</p>
+      } @else {
+        <div class="lista-estoque">
+          @for (produto of baixoEstoque(); track produto.id) {
+            <div class="estoque-item">
+              <span class="estoque-icone">{{ produto.icone }}</span>
+              <div>
+                <strong>{{ produto.nome }}</strong>
+                <small>{{ produto.categoria }} · {{ produto.precoCentavos | brl }}</small>
+              </div>
+              <span class="estoque-qtd" [class.zerado]="produto.estoque === 0">
+                {{ produto.estoque === 0 ? 'Esgotado' : produto.estoque + ' un.' }}
+              </span>
+            </div>
+          }
+        </div>
+      }
+    </section>
+
+    <section class="bloco superficie insight">
+      <span class="material-symbols-outlined">lightbulb</span>
+      <div>
+        <h2>Leitura do período</h2>
+        <p>
+          @if (metricas().pendentes > 0) {
+            Existem <strong>{{ metricas().pendentes }}</strong> pedidos pendentes de pagamento ou
+            envio. Acompanhe a fila para reduzir o tempo de entrega.
+          } @else {
+            Nenhum pedido aguardando ação. A operação está em dia.
+          }
+        </p>
+        <p>
+          Ticket médio de <strong>{{ metricas().ticketMedioCentavos | brl }}</strong> e
+          <strong>{{ metricas().cancelados }}</strong> cancelamento(s) no recorte.
+        </p>
+      </div>
+    </section>
+  </div>
+}

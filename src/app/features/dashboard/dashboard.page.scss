@@ -1,0 +1,378 @@
+.barra {
+  margin-bottom: 1rem;
+}
+
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+
+.kpi {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 1rem;
+}
+
+.kpi .icone {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  background: var(--app-brand-soft);
+  color: var(--app-brand);
+  font-size: 1.35rem;
+  flex-shrink: 0;
+}
+
+.kpi.destaque {
+  background: linear-gradient(140deg, #3730a3, #4f46e5 60%, #7c3aed);
+  border-color: transparent;
+  color: white;
+}
+
+.kpi.destaque .icone {
+  background: rgb(255 255 255 / 16%);
+  color: #fde68a;
+}
+
+.kpi div {
+  display: grid;
+  gap: 0.1rem;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.kpi small {
+  font-size: 0.7rem;
+  color: var(--app-text-muted);
+}
+
+.kpi.destaque small,
+.kpi.destaque span {
+  color: rgb(238 242 255 / 78%);
+}
+
+.kpi strong {
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.kpi.destaque strong {
+  color: white;
+}
+
+.kpi span {
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+}
+
+.grade {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.bloco {
+  padding: 1.15rem 1.25rem;
+}
+
+.bloco-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.bloco-topo h2 {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 750;
+  color: var(--app-text-strong);
+}
+
+.bloco-topo p {
+  margin: 0.15rem 0 0;
+  font-size: 0.74rem;
+  color: var(--app-text-muted);
+}
+
+.total {
+  font-size: 0.72rem;
+  color: var(--app-text-muted);
+  white-space: nowrap;
+}
+
+.barras {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.barra-linha {
+  display: grid;
+  grid-template-columns: 9rem 1fr 2.4rem;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.barra-rotulo {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.barra-rotulo > span {
+  font-size: 0.72rem;
+  color: var(--app-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trilho {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--app-surface-alt);
+  border: 1px solid var(--app-border);
+  overflow: hidden;
+}
+
+.preenchimento {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--app-brand);
+  transition: width 300ms ease;
+}
+
+.preenchimento.status-pendente {
+  background: #f59e0b;
+}
+
+.preenchimento.status-pago {
+  background: #0ea5e9;
+}
+
+.preenchimento.status-enviado {
+  background: #8b5cf6;
+}
+
+.preenchimento.status-entregue {
+  background: #22c55e;
+}
+
+.preenchimento.status-cancelado {
+  background: #ef4444;
+}
+
+.percentual {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.lista-recentes {
+  display: grid;
+}
+
+.recente {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.65rem 0.35rem;
+  border-bottom: 1px dashed var(--app-border);
+  color: inherit;
+  text-decoration: none;
+  border-radius: 0.5rem;
+}
+
+.recente:hover {
+  background: var(--app-surface-alt);
+  text-decoration: none;
+}
+
+.recente:last-child {
+  border-bottom: 0;
+}
+
+.recente-icone {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  background: var(--app-brand-soft);
+  font-size: 1.05rem;
+}
+
+.recente-info {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.recente-info strong {
+  font-size: 0.78rem;
+  color: var(--app-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.recente-info small {
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+}
+
+.recente-valor {
+  display: grid;
+  justify-items: end;
+  gap: 0.2rem;
+}
+
+.recente-valor strong {
+  font-size: 0.78rem;
+  color: var(--app-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.lista-estoque {
+  display: grid;
+}
+
+.estoque-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.6rem 0.35rem;
+  border-bottom: 1px dashed var(--app-border);
+}
+
+.estoque-item:last-child {
+  border-bottom: 0;
+}
+
+.estoque-icone {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.6rem;
+  background: var(--app-surface-alt);
+  font-size: 1.05rem;
+}
+
+.estoque-item div {
+  display: grid;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.estoque-item strong {
+  font-size: 0.78rem;
+  color: var(--app-text-strong);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.estoque-item small {
+  font-size: 0.68rem;
+  color: var(--app-text-muted);
+}
+
+.estoque-qtd {
+  padding: 0.2rem 0.5rem;
+  border-radius: 999px;
+  background: #fff7ed;
+  color: #b45309;
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.estoque-qtd.zerado {
+  background: #fef2f2;
+  color: #b91c1c;
+}
+
+.insight {
+  display: flex;
+  gap: 0.7rem;
+  background: linear-gradient(150deg, #fffbeb, #fff7ed);
+  border-color: #fde68a;
+}
+
+.insight > .material-symbols-outlined {
+  color: #b45309;
+  font-size: 1.5rem;
+}
+
+.insight h2 {
+  margin: 0 0 0.3rem;
+  font-size: 0.92rem;
+  color: #92400e;
+}
+
+.insight p {
+  margin: 0 0 0.35rem;
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #78350f;
+}
+
+.vazio {
+  margin: 0;
+  padding: 1rem 0;
+  font-size: 0.78rem;
+  color: var(--app-text-muted);
+}
+
+@media (max-width: 1050px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .grade {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 620px) {
+  .kpis {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-linha {
+    grid-template-columns: 1fr auto;
+  }
+
+  .barra-rotulo {
+    grid-column: 1 / -1;
+  }
+
+  .trilho {
+    grid-column: 1;
+  }
+
+  .recente,
+  .estoque-item {
+    grid-template-columns: auto 1fr;
+  }
+
+  .recente-valor,
+  .estoque-qtd {
+    grid-column: 2;
+    justify-items: start;
+  }
+}
